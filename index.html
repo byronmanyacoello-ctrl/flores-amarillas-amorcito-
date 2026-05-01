@@ -1,76 +1,80 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Flores Amarillas para mi amorcito</title>
-<script src="https://cdn.tailwindcss.com"></script>
+<meta charset="UTF-8">
+<title>Para mi amorcito 🌻</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
-  body{margin:0;background:#db2777;overflow:hidden;font-family:sans-serif}
-  .flower{position:absolute;font-size:22px;color:#fde047;animation:pulse 2s infinite}
-  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
-  .card{background:rgba(255,255,255,.9);color:#be185d;border-radius:24px;
-        box-shadow:0 20px 40px rgba(0,0,0,.3);padding:30px;max-width:600px;margin:20px auto;text-align:center}
-  button{position:fixed;top:15px;right:15px;padding:10px 16px;border-radius:999px;border:none;font-weight:bold}
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#000;
+  overflow:hidden;
+  font-family:Arial, Helvetica, sans-serif;
+}
+.heart{
+  position:relative;
+  width:300px;
+  height:270px;
+  transform:rotate(-45deg);
+  animation:latido 1.2s infinite;
+}
+.heart div{
+  position:absolute;
+  width:30px;
+  height:30px;
+  background:url('https://i.imgur.com/6XKQFQp.png') no-repeat center/cover;
+}
+@keyframes latido{
+  0%,100%{transform:rotate(-45deg) scale(1);}
+  50%{transform:rotate(-45deg) scale(1.1);}
+}
+.mensaje{
+  position:absolute;
+  bottom:40px;
+  color:#fff;
+  text-align:center;
+  font-size:20px;
+}
+button{
+  margin-top:10px;
+  padding:10px 20px;
+  font-size:16px;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+}
 </style>
 </head>
 <body>
 
-<div id="ytplayer" style="width:0;height:0;overflow:hidden"></div>
-<button onclick="playMusic()">▶️ Reproducir nuestra canción</button>
+<div class="heart" id="heart"></div>
 
-<script src="https://www.youtube.com/iframe_api"></script>
+<div class="mensaje">
+  Amor, feliz 4 años 💛<br>
+  Gracias por todo este tiempo juntos.<br>
+  <button onclick="playMusic()">▶️ Reproducir nuestra canción</button>
+</div>
+
 <script>
-let player;
-function onYouTubeIframeAPIReady(){
-  player=new YT.Player('ytplayer',{
-    videoId:'D9W4DLjmoOM',
-    playerVars:{autoplay:0,loop:1,playlist:'D9W4DLjmoOM',controls:0}
-  });
-}
-function playMusic(){player.playVideo();}
-
-// Corazón con flores
-function heart(){
-  const c=100, s=9;
-  for(let i=0;i<c;i++){
-    const t=Math.PI*2*i/c;
-    const x=16*Math.pow(Math.sin(t),3);
-    const y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
-    const d=document.createElement('div');
-    d.className='flower';
-    d.innerText='🌻';
-    d.style.left=calc(50% + ${x*s}px);
-    d.style.top=calc(35% + ${-y*s}px);
-    document.body.appendChild(d);
+const heart=document.getElementById('heart');
+for(let x=0;x<10;x++){
+  for(let y=0;y<10;y++){
+    if((x-5)(x-5)+(y-5)(y-5)<25){
+      const f=document.createElement('div');
+      f.style.left=(x*28)+'px';
+      f.style.top=(y*28)+'px';
+      heart.appendChild(f);
+    }
   }
 }
-heart();
-
-// Contador desde 1 mayo (4 años)
-const start=new Date(new Date().getFullYear()-4,4,1);
-setInterval(()=>{
-  const now=new Date();
-  const diff=now-start;
-  const d=Math.floor(diff/86400000);
-  const h=Math.floor(diff/3600000)%24;
-  const m=Math.floor(diff/60000)%60;
-  const s=Math.floor(diff/1000)%60;
-  document.getElementById('time').innerText=
-    ${d} días ${h} horas ${m} minutos ${s} segundos;
-},1000);
+function playMusic(){
+  window.open('https://www.youtube.com/watch?v=D9W4DLjmoOM','_blank');
+}
 </script>
-
-<div class="card">
-<h1>Flores Amarillas para mi amorcito 🌻</h1>
-<p>
-Hoy, 1 de mayo, celebramos 4 años juntos.<br/><br/>
-Estas flores forman un corazón, porque así está el mío por ti.<br/><br/>
-Eres mi tranquilidad, mi felicidad y mi persona favorita.
-</p>
-<div id="time" style="font-weight:bold;margin-top:10px"></div>
-<h2>Feliz aniversario, amorcito ❤️</h2>
-</div>
 
 </body>
 </html>
